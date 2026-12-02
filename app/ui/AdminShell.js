@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";
+export default function AdminShell({user,title,active,children}){const items=[['/ajukan_restock','✈','Ajukan Restock'],['/inbox','▣','Inbox Tugas (Persetujuan)'],['/status_restock','☷','Status Pengajuan Restock'],['/laporan_penjualan','▤','Laporan Penjualan']];if(user.role==='owner')items.push(['/akun_login','⚿','Akun Login Karyawan']);return <><header className="php-top">☕ <b>KOPIIN POS</b><span>{user.nama}</span><Link href="/">☕ Kembali ke Aplikasi KOPIIN</Link></header><div className="php-wrap"><nav className="php-side">{items.map(([href,icon,label])=><Link className={active===href?'active':''} href={href} key={href}>{icon} {label}</Link>)}</nav><main className="php-main"><h2>{title}</h2>{children}</main></div></>}
